@@ -12,7 +12,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; form-action 'none'; base-uri 'none'">
 <style>
 html,body{background:#040913;color:#ecf5ff;font:16px -apple-system,system-ui}
-body{padding:env(safe-area-inset-top) 0 0;box-sizing:border-box}
+body{padding:0;box-sizing:border-box}
 [role=button]{touch-action:manipulation}
 #issue:not(:empty){position:fixed;z-index:2147483647;inset:auto 12px 40px;background:#491d32;color:white;padding:16px;border-radius:16px}
 
@@ -246,7 +246,7 @@ window.phoneJournal={
 #availability.available{color:#56ebb5}#availability.unavailable{color:#ffbc83}#startNote{color:#ffabac}
 #records{position:fixed;z-index:20;right:14px;left:auto;bottom:calc(env(safe-area-inset-bottom) + 12px);width:42px;height:42px;padding:0;border:1px solid #31527a;border-radius:50%;background:#10233a;box-shadow:0 6px 20px #0008;font-size:0}
 #records{display:none!important}
-html,body{height:100%;margin:0}body{height:100dvh}#root{height:calc(100dvh - env(safe-area-inset-top));min-height:calc(100dvh - env(safe-area-inset-top))}
+html,body{height:100%;margin:0}body{height:100dvh;min-height:100dvh}#root{position:fixed;inset:0;height:100dvh;min-height:100dvh}
 </style></head>
 
   <body>
