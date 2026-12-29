@@ -189,7 +189,7 @@ window.phoneJournal={
     index(source);
     setup();
     if(problem)show(problem,'error');
-    else show('На устройстве · Ставок: '+source.bets.length,'ok',1700);
+    else find('saveStatus').hidden=true;
     return original;
   },
   commit(next,date,apply){
