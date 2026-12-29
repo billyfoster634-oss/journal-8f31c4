@@ -275,6 +275,14 @@ window.phoneJournal={
   const get=id=>document.getElementById(id);
   const standalone=navigator.standalone===true || matchMedia('(display-mode:standalone)').matches;
   const iphone=/iPhone|iPod|iPad/.test(navigator.userAgent);
+  if(navigator.serviceWorker){
+    let updated=false;
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{
+      if(updated)return;
+      updated=true;
+      location.reload();
+    });
+  }
   if(iphone && !standalone){
     get('onboarding').hidden=false;
     get('howto').hidden=false;
