@@ -1,6 +1,8 @@
 const prefix='personal-statistika-';
-const cacheName=prefix+'20261228-v1';
+const cacheName=prefix+'20261229-v2';
 const base=new URL('./',self.registration.scope);
+const basePath=base.pathname.endsWith('/')?base.pathname:base.pathname+'/';
+const navigationPaths=new Set([basePath,basePath+'index.html',basePath.slice(0,-1)]);
 const paths=['./','./manifest.webmanifest','./apple-touch-icon.png','./icon-192.png','./icon-512.png'];
 const assets=new Set(paths.map(name=>new URL(name,base).href));
 async function install(){
@@ -25,7 +27,7 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
 self.addEventListener('fetch',event=>{
   const url=new URL(event.request.url);
   if(event.request.method!=='GET'||url.origin!==base.origin)return;
-  if(event.request.mode==='navigate'&&['/','/index.html'].includes(url.pathname)){
+  if(event.request.mode==='navigate'&&navigationPaths.has(url.pathname)){
     event.respondWith(caches.open(cacheName).then(async cache=>(await cache.match(base.href))||fetch(event.request)));
   }else if(assets.has(url.href)){
     event.respondWith(caches.open(cacheName).then(async cache=>(await cache.match(url.href))||fetch(event.request)));
