@@ -246,7 +246,7 @@ window.phoneJournal={
 #availability.available{color:#56ebb5}#availability.unavailable{color:#ffbc83}#startNote{color:#ffabac}
 #records{position:fixed;z-index:20;right:14px;left:auto;bottom:calc(env(safe-area-inset-bottom) + 12px);width:42px;height:42px;padding:0;border:1px solid #31527a;border-radius:50%;background:#10233a;box-shadow:0 6px 20px #0008;font-size:0}
 #records{display:none!important}
-html,body{height:100%;margin:0}body{height:100dvh;min-height:100dvh}#root{position:fixed;inset:0;height:100dvh;min-height:100dvh}
+html,body{height:100%;margin:0}body{height:100dvh;min-height:100dvh}#root{position:fixed;inset:0;height:100dvh;min-height:100dvh}.standalone-app,.standalone-app body,.standalone-app #root{height:100vh;min-height:100vh}
 </style></head>
 
   <body>
@@ -275,6 +275,7 @@ html,body{height:100%;margin:0}body{height:100dvh;min-height:100dvh}#root{positi
 <script>(() => {
   const get=id=>document.getElementById(id);
   const standalone=navigator.standalone===true || matchMedia('(display-mode:standalone)').matches;
+  if(standalone)document.documentElement.classList.add('standalone-app');
   const iphone=/iPhone|iPod|iPad/.test(navigator.userAgent);
   if(navigator.serviceWorker){
     let updated=false;

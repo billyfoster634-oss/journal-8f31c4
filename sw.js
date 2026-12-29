@@ -1,5 +1,5 @@
 const prefix='personal-statistika-';
-const cacheName=prefix+'20261229-v11';
+const cacheName=prefix+'20261229-v12';
 const base=new URL('./',self.registration.scope);
 const basePath=base.pathname.endsWith('/')?base.pathname:base.pathname+'/';
 const navigationPaths=new Set([basePath,basePath+'index.html',basePath.slice(0,-1)]);
